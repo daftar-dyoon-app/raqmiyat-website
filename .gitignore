@@ -1,0 +1,29 @@
+# secrets and local config
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+
+# app binaries distributed by the site, not part of the source
+*.apk
+*.apk.b64
+*.aab
+*.zip
+
+# wrangler / cloudflare
+.wrangler/
+node_modules/
+
+# editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# local build output
+dist/
+.cache/
+wrangler.toml
