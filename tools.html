@@ -1,0 +1,709 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="theme-color" content="#0a1428"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="22 أداة مجانية بالعربية تعمل داخل متصفحك: صانع QR، عداد كلمات، تحويل الأرقام إلى كلمات، محوّل التاريخ الهجري، محوّل وحدات، رابط واتساب، محرر SRT، منشئ سيرة ذاتية، مسجّل صوت وغيرها."><title>أدوات مجانية | رقميات</title><script>document.documentElement.className+=' js'</script><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta property="og:image" content="https://raqmiyat.pages.dev/og.jpg"><meta property="og:site_name" content="رقميات"><link rel="stylesheet" href="style.css"><script src="i18n.js"></script><script src="ui.js" defer></script></head><body>
+<div class="topbar"><a class="brand" href="index.html"><img src="logo.png" alt="شعار رقميات"><span>رقميات</span></a><div class="topbtns"><button class="burger" id="burger" aria-label="القائمة">☰</button></div></div>
+<nav><a href="index.html" class="">الرئيسية</a><a href="pdf.html" class="">أدوات PDF</a><a href="tools.html" class="on" aria-current="page">أدوات مجانية</a><a href="services.html" class="">مونتاج وموشن غرافيك</a><a href="app.html" class="">تطبيقاتنا</a><a href="order.html" class="">اطلب خدمة</a></nav>
+<header class="hero"><div class="hero-bg"></div><div class="hero-dots"></div><h1>أدوات مجانية</h1><p class="sub">تعمل داخل متصفحك، ولا يُرفع شيء لأي خادم.</p></header>
+<main>
+<div class="tindex"><a href="#t1">صانع QR</a><a href="#t2">أدوات الصور</a><a href="#t3">فاتورة بالعربي</a><a href="#t4">عداد الكلمات</a><a href="#t5">منظّف النص العربي</a><a href="#t6">مولّد كلمات المرور</a><a href="#t7">حاسبة الأقساط</a><a href="#t8">حاسبة الزكاة</a><a href="#t9">حاسبة النسبة المئوية</a><a href="#t10">حاسبة العمر</a><a href="#t11">الفرق بين تاريخين</a><a href="#t12">تحويل الأرقام إلى كلمات</a><a href="#t13">محوّل التاريخ الهجري</a><a href="#t14">محوّل الوحدات</a><a href="#t15">رابط واتساب جاهز</a><a href="#t16">محرر ملفات الترجمة SRT</a><a href="#t17">استخراج الألوان من الصور</a><a href="#t18">منشئ السيرة الذاتية</a><a href="#t19">مسجّل الصوت</a><a href="#t20">ميزانية 50/30/20</a><a href="#t21">حلقة هدف الادخار</a><a href="#t22">السعر بساعات العمل</a></div>
+<div class="card tool" id="t1"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M112,56v48a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8h48A8,8,0,0,1,112,56Zm-8,88H56a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V152A8,8,0,0,0,104,144Zm96-96H152a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V56A8,8,0,0,0,200,48Z" opacity="0.2"/><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm0,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48ZM200,40H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-64,72V144a8,8,0,0,1,16,0v32a8,8,0,0,1-16,0Zm80-16a8,8,0,0,1-8,8H184v40a8,8,0,0,1-8,8H144a8,8,0,0,1,0-16h24V144a8,8,0,0,1,16,0v8h24A8,8,0,0,1,216,160Zm0,32v16a8,8,0,0,1-16,0V192a8,8,0,0,1,16,0Z"/></svg></span>1. صانع QR</h3>
+<select id="qt" aria-label="نوع رمز QR" style="padding:6px;width:100%"><option value="t">رابط أو نص</option><option value="w">رابط واتساب (رقم)</option><option value="f">واي فاي</option></select>
+<input type="text" id="q1" aria-label="محتوى رمز QR" placeholder="النص أو الرابط، أو الرقم بصيغة دولية بدون +" dir="auto" style="width:100%;padding:6px;margin:8px 0">
+<input type="password" id="q2" autocomplete="off" placeholder="كلمة سر الواي فاي (للواي فاي فقط)" style="width:100%;padding:6px;margin:0 0 8px;display:none">
+<button class="btn" onclick="mkqr()">أنشئ</button><div class="out" id="qo"></div></div><br>
+<div class="card tool" id="t2"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M224,56V178.06l-39.72-39.72a8,8,0,0,0-11.31,0L147.31,164,97.66,114.34a8,8,0,0,0-11.32,0L32,168.69V56a8,8,0,0,1,8-8H216A8,8,0,0,1,224,56Z" opacity="0.2"/><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z"/></svg></span>2. أدوات الصور</h3><input type="file" id="im" aria-label="اختيار صورة" accept="image/png,image/jpeg,image/webp">
+<label>أقصى عرض (بكسل، اتركه فارغاً للأصل): <input type="number" min="1" inputmode="numeric" id="mw" size="6" dir="ltr"></label>
+<select id="fm" style="padding:6px"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+<label>الجودة <input type="range" id="qa" min="30" max="100" value="80"></label>
+<button class="btn" onclick="conv()">حوّل وصغّر</button><div class="out" id="io"></div></div><br>
+<div class="card tool" id="t3"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M224,56V208l-32-16-32,16-32-16L96,208,64,192,32,208V56a8,8,0,0,1,8-8H216A8,8,0,0,1,224,56Z" opacity="0.2"/><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></svg></span>3. فاتورة بالعربي</h3>
+<input type="text" id="vs" placeholder="اسم المحل" style="width:100%;padding:6px;margin:4px 0"><input type="text" id="vc" placeholder="اسم الزبون" style="width:100%;padding:6px;margin:4px 0">
+<select id="vcur" style="padding:6px"><option>ل.س</option><option>$</option></select>
+<div id="rows"></div><button class="btn" type="button" onclick="addrow()">+ صنف</button> <button class="btn" type="button" onclick="inv()">اعرض الفاتورة</button>
+<div class="msg">للحفظ كـ PDF: اضغط طباعة ثم اختر "حفظ كـ PDF".</div><div id="invo"></div></div>
+<div class="note"><b>حدود:</b> لا نحفظ أي بيانات. فاتورة المحل هنا بسيطة وليست نظام محاسبة، وللمتابعة الكاملة استخدم تطبيق دفتر الديون. تحويل الصور يتم في متصفحك فقط، ولا نزيل الخلفيات.</div>
+<div class="card tool" id="t4"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M56,64h144v128H56Z" opacity="0.2"/><path d="M208,48H48a16,16,0,0,0-16,16V192a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V64A16,16,0,0,0,208,48ZM56,64H200V192H56ZM80,88h96a8,8,0,0,1,0,16H80a8,8,0,0,1,0-16Zm0,32h96a8,8,0,0,1,0,16H80a8,8,0,0,1,0-16Zm0,32h56a8,8,0,0,1,0,16H80a8,8,0,0,1,0-16Z"/></svg></span>4. عداد الكلمات</h3>
+<textarea id="wc" rows="4" aria-label="نص للعد" placeholder="اكتب أو الصق النص هنا" style="width:100%;padding:8px"></textarea>
+<div class="out" id="wco" style="margin-top:8px"></div></div><br>
+
+<div class="card tool" id="t5"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M216,80v96a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80Z" opacity="0.2"/><path d="M224,48H32a16,16,0,0,0-16,16V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48ZM40,64H216V96H40ZM40,176V112H216v64ZM88,144h80a8,8,0,0,1,0,16H88a8,8,0,0,1,0-16Z"/></svg></span>5. منظّف النص العربي</h3>
+<textarea id="tc" rows="4" aria-label="نص للتنظيف" placeholder="الصق النص هنا" style="width:100%;padding:8px"></textarea>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">
+<button class="btn sm" onclick="tclean('tashkeel')">إزالة التشكيل</button>
+<button class="btn sm" onclick="tclean('alef')">توحيد الألف</button>
+<button class="btn sm" onclick="tclean('ya')">توحيد الياء</button>
+<button class="btn sm" onclick="tclean('tatweel')">إزالة التطويل</button>
+<button class="btn sm" onclick="tclean('spaces')">تنظيف الفراغات</button>
+<button class="btn sm" onclick="tclean('all')">كل شيء</button>
+</div>
+<textarea id="tco" rows="4" aria-label="النص بعد التنظيف" readonly style="width:100%;padding:8px"></textarea>
+<button class="btn sm" onclick="copyEl('tco',this)">انسخ الناتج</button></div><br>
+
+<div class="card tool" id="t6"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M160,64a32,32,0,1,0,32,32A32,32,0,0,0,160,64Z" opacity="0.2"/><path d="M160,40a56,56,0,0,0-55.43,64H48a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16H80a16,16,0,0,0,16-16V152h8.57A56,56,0,1,0,160,40Zm0,96a40,40,0,1,1,40-40A40,40,0,0,1,160,136ZM80,168H48V120h56.57A55.87,55.87,0,0,0,104,136c0,11.44,2.42,22.3,6.77,32H96v16H80ZM140,72a20,20,0,1,1,20,20A20,20,0,0,1,140,72Z" transform="rotate(0 128 128)"/></svg></span>6. مولّد كلمات المرور</h3>
+<label>الطول: <b id="plv">16</b> <input type="range" id="pl" min="8" max="32" value="16" oninput="document.getElementById('plv').textContent=this.value"></label>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin:8px 0;font-size:.92rem">
+<label><input type="checkbox" id="pu" checked style="width:auto"> أحرف كبيرة</label>
+<label><input type="checkbox" id="pn" checked style="width:auto"> أرقام</label>
+<label><input type="checkbox" id="ps" checked style="width:auto"> رموز</label>
+</div>
+<input type="text" id="pw" readonly dir="ltr" aria-label="كلمة المرور المولدة" style="width:100%;padding:8px;text-align:center;font-size:1.05rem">
+<div style="display:flex;gap:6px;margin-top:8px">
+<button class="btn" onclick="genpw()">ولّد كلمة مرور</button>
+<button class="btn sm" onclick="copyEl('pw',this)">انسخ</button>
+</div></div><br>
+
+<div class="card tool" id="t7"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M56,48h144v160H56Z" opacity="0.2"/><path d="M200,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32ZM56,48H200V88H56ZM56,208V104H200V208ZM88,128h24a8,8,0,0,1,0,16H88a8,8,0,0,1,0-16Zm56,0h24a8,8,0,0,1,0,16H144a8,8,0,0,1,0-16Zm-56,32h24a8,8,0,0,1,0,16H88a8,8,0,0,1,0-16Zm56,0h24a8,8,0,0,1,0,16H144a8,8,0,0,1,0-16Z"/></svg></span>7. حاسبة الأقساط</h3>
+<div class="r"><label>المبلغ: <input type="number" id="lm" min="0" inputmode="decimal" dir="ltr" style="width:140px"></label>
+<label>عدد الأشهر: <input type="number" id="ln" min="1" inputmode="numeric" dir="ltr" style="width:80px"></label>
+<label>الفائدة السنوية %: <input type="number" id="li" min="0" inputmode="decimal" dir="ltr" value="0" style="width:80px"></label></div>
+<div id="lextra" style="display:none;margin-top:10px">
+<label style="font-size:.9rem">دفعة إضافية شهرية: <b id="lev">0</b>
+<input type="range" id="le" min="0" max="0" step="1" value="0" style="width:100%" oninput="loanx()"></label></div>
+<button class="btn" style="margin-top:8px" onclick="loanc()">احسب</button>
+<div class="out" id="lo"></div>
+<div id="lshare" style="display:none;margin-top:8px"><button class="btn sm ghost" type="button" onclick="lsharec()">مشاركة النتيجة كصورة</button></div></div><br>
+
+<div class="card tool" id="t8"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104,104,0,0,0,128,24Zm0,144a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"/><path d="M128,16A112,112,0,1,0,240,128,112,112,0,0,0,128,16Zm0,208a96,96,0,1,1,96-96A96,96,0,0,1,128,224Zm56-96a56,56,0,1,1-56-56A56,56,0,0,1,184,128Zm-56,0a8,8,0,0,0,0,16,24,24,0,0,1,24,24,8,8,0,0,0,16,0,40,40,0,0,0-40-40Z"/></svg></span>8. حاسبة الزكاة</h3>
+<div id="zsteps">
+<div id="zs1"><p style="margin:0 0 8px"><b>1.</b> المبلغ الذي تملكه وعملته:</p>
+<div class="r"><input type="number" id="zm" min="0" inputmode="decimal" dir="ltr" style="width:180px" placeholder="مثلاً: 10000" oninput="zinvalidate()">
+<select id="zcur" onchange="zcurx()" style="font:inherit"><option value="USD">دولار أمريكي</option><option value="SYP">ليرة سورية</option></select>
+<button class="btn sm" type="button" onclick="zstep(2)">التالي</button></div></div>
+<div id="zs2" style="display:none"><p style="margin:12px 0 8px"><b>2.</b> هل حال عليه الحول (سنة كاملة)؟</p>
+<div class="r"><button class="btn sm" type="button" onclick="zhawl(true)">نعم</button><button class="btn sm ghost" type="button" onclick="zhawl(false)">لا</button></div></div>
+<div id="zs3" style="display:none"><p style="margin:12px 0 8px"><b>3.</b> النصاب (ما يعادل 85 غرام ذهب):</p>
+<div class="r" id="zfetchrow"><button class="btn sm ghost" type="button" id="zfetch" onclick="zgold()">جلب سعر الذهب الحالي (بالدولار)</button></div>
+<p id="znote" style="display:none;font-size:.85rem;color:var(--mut);margin:4px 0">السعر التلقائي متاح بالدولار فقط؛ اكتب سعر الغرام بعملة مبلغك.</p>
+<div class="r"><span style="font-size:.85rem;color:var(--mut)">سعر الغرام بعملة المبلغ (<b id="zcurlab">دولار</b>):</span>
+<input type="number" id="zg" min="0" inputmode="decimal" dir="ltr" style="width:120px" placeholder="سعر الغرام" oninput="zinvalidate()">
+<button class="btn sm" type="button" onclick="zmanual()">تعيين</button></div>
+<div class="out" id="zgold" style="font-size:.88rem"></div>
+<div id="zs3go" style="display:none;margin-top:8px"><button class="btn" type="button" onclick="zakatc()">احسب الزكاة</button></div></div>
+</div>
+<div class="out" id="zo"></div>
+<div id="zshare" style="display:none;margin-top:8px"><button class="btn sm ghost" type="button" onclick="zsharec()">مشاركة النتيجة كصورة</button> <button class="btn sm ghost" type="button" onclick="zreset()">حساب جديد</button></div>
+<p style="font-size:.85rem;opacity:.75;margin:8px 0 0">الزكاة 2.5% من المال الذي حال عليه الحول وبلغ النصاب. هذه حاسبة استرشادية؛ راجع أهل العلم للتفاصيل.</p></div><br>
+
+<div class="card tool" id="t9"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128ZM76.24,99.76a8,8,0,0,1,0-11.31l32-32a8,8,0,0,1,11.32,0l32,32a8,8,0,0,1-11.32,11.31L136,95.51V136a8,8,0,0,1-16,0V95.51L98.24,117a8,8,0,0,1-22,0Z" opacity="0"/></svg><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,61.66a8,8,0,0,1,0,11.32L85.66,193l37.76,37.76a8,8,0,0,1-11.32,11.32l-32-32a8,8,0,0,1,0-11.32L200,78.34l-37.76-37.76a8,8,0,0,1,11.32-11.32ZM64,108a28,28,0,1,0-28-28A28,28,0,0,0,64,108Zm0-40a12,12,0,1,1-12,12A12,12,0,0,1,64,68Zm128,72a28,28,0,1,0,28,28A28,28,0,0,0,192,140Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,192,180Z"/></svg></span>9. حاسبة النسبة المئوية</h3>
+<div class="r"><label>النسبة %: <input type="number" id="pcp" min="0" inputmode="decimal" dir="ltr" style="width:80px"></label><label>من المبلغ: <input type="number" id="pcv" min="0" inputmode="decimal" dir="ltr" style="width:120px"></label><button class="btn sm" onclick="pc1()">احسب</button></div>
+<div class="out" id="pco1"></div>
+<div class="r" style="margin-top:10px"><label>المبلغ: <input type="number" id="pca" min="0" inputmode="decimal" dir="ltr" style="width:110px"></label><label>من: <input type="number" id="pcb" min="0" inputmode="decimal" dir="ltr" style="width:110px"></label><button class="btn sm" onclick="pc2()">احسب</button></div>
+<div class="out" id="pco2"></div>
+<div class="r" style="margin-top:10px"><label>من: <input type="number" id="pcf" inputmode="decimal" dir="ltr" style="width:110px"></label><label>إلى: <input type="number" id="pct" inputmode="decimal" dir="ltr" style="width:110px"></label><button class="btn sm" onclick="pc3()">احسب</button></div>
+<div class="out" id="pco3"></div></div><br>
+
+<div class="card tool" id="t10"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104,104,0,0,0,128,24Zm0,144a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"/><path d="M128,16A112,112,0,1,0,240,128,112,112,0,0,0,128,16Zm0,208a96,96,0,1,1,96-96A96,96,0,0,1,128,224Zm16-152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h40A8,8,0,0,1,144,72Zm32,56a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h72A8,8,0,0,1,176,128Zm0,48a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h72A8,8,0,0,1,176,176Z"/></svg></span>10. حاسبة العمر</h3>
+<div class="r"><label>تاريخ الميلاد: <input type="date" id="agb" dir="ltr"></label><button class="btn sm" onclick="agec()">احسب</button></div>
+<div class="out" id="ago"></div></div><br>
+
+<div class="card tool" id="t11"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM88,192H64V168H88Zm0-48H64V120H88Zm0-48H64V72H88Zm104,96H112V168h80Zm0-48H112V120h80Zm0-48H112V72h80Z" opacity="0.2"/><path d="M208,24H48A24,24,0,0,0,24,48V208a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V48A24,24,0,0,0,208,24Zm8,184a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V48a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8ZM88,64H64a8,8,0,0,0-8,8V96a8,8,0,0,0,8,8H88a8,8,0,0,0,8-8V72A8,8,0,0,0,88,64Zm-8,24H72V80h8Z"/></svg></span>11. الفرق بين تاريخين</h3>
+<div class="r"><label>من: <input type="date" id="dd1" dir="ltr"></label><label>إلى: <input type="date" id="dd2" dir="ltr"></label><button class="btn sm" onclick="ddc()">احسب</button></div>
+<div class="out" id="ddo"></div></div><br>
+
+<div class="card tool" id="t12"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M224,56V208l-32-16-32,16-32-16L96,208,64,192,32,208V56a8,8,0,0,1,8-8H216A8,8,0,0,1,224,56Z" opacity="0.2"/><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></svg></span>12. تحويل الأرقام إلى كلمات</h3>
+<p class="note">حوّل الأرقام إلى كتابة عربية للفواتير والمستندات.</p>
+
+<label for="nw-num">أدخل الرقم</label>
+<input id="nw-num" type="number" min="0" max="999999999" step="1" placeholder="مثلاً: 12500" dir="ltr">
+<button class="btn" id="nw-go">تحويل إلى كلمات</button>
+<div class="out" id="nw-out" aria-live="polite"></div>
+<button class="btn sm" id="nw-copy" hidden>نسخ النتيجة</button>
+</div><br>
+
+<div class="card tool" id="t13"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104,104,0,0,0,128,24Zm0,144a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"/><path d="M128,16A112,112,0,1,0,240,128,112,112,0,0,0,128,16Zm0,208a96,96,0,1,1,96-96A96,96,0,0,1,128,224Zm16-152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h40A8,8,0,0,1,144,72Zm32,56a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h72A8,8,0,0,1,176,128Zm0,48a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h72A8,8,0,0,1,176,176Z"/></svg></span>13. محوّل التاريخ الهجري</h3>
+<p class="note">اعرف التاريخ الهجري المقابل لأي تاريخ ميلادي.</p>
+
+<label for="hc-date">اختر التاريخ الميلادي</label>
+<input type="date" id="hc-date" dir="ltr">
+<button class="btn" id="hc-go">تحويل التاريخ</button>
+<div class="out" id="hc-out" aria-live="polite" style="white-space:pre-line"></div>
+</div><br>
+
+<div class="card tool" id="t14"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM88,192H64V168H88Zm0-48H64V120H88Zm0-48H64V72H88Zm104,96H112V168h80Zm0-48H112V120h80Zm0-48H112V72h80Z" opacity="0.2"/><path d="M208,24H48A24,24,0,0,0,24,48V208a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V48A24,24,0,0,0,208,24Zm8,184a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V48a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8ZM88,64H64a8,8,0,0,0-8,8V96a8,8,0,0,0,8,8H88a8,8,0,0,0,8-8V72A8,8,0,0,0,88,64Zm-8,24H72V80h8Z"/></svg></span>14. محوّل الوحدات</h3>
+<p class="note">حوّل بين وحدات الطول والوزن ودرجة الحرارة.</p>
+
+<div class="r"><label for="uc-type">نوع التحويل</label>
+<select id="uc-type"><option value="length">الطول</option><option value="weight">الوزن</option><option value="temp">درجة الحرارة</option></select>
+<label for="uc-value">القيمة</label>
+<input id="uc-value" type="number" step="any" placeholder="أدخل القيمة" dir="ltr" style="width:120px"></div>
+<div class="r" style="margin-top:8px"><label for="uc-from">من</label><select id="uc-from"></select>
+<label for="uc-to">إلى</label><select id="uc-to"></select>
+<button class="btn sm" id="uc-go">حوّل</button></div>
+<div class="out" id="uc-out" aria-live="polite"></div>
+</div><br>
+
+<div class="card tool" id="t15"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M112,56v48a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8h48A8,8,0,0,1,112,56Zm-8,88H56a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V152A8,8,0,0,0,104,144Zm96-96H152a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V56A8,8,0,0,0,200,48Z" opacity="0.2"/><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm0,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48ZM200,40H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-64,72V144a8,8,0,0,1,16,0v32a8,8,0,0,1-16,0Zm80-16a8,8,0,0,1-8,8H184v40a8,8,0,0,1-8,8H144a8,8,0,0,1,0-16h24V144a8,8,0,0,1,16,0v8h24A8,8,0,0,1,216,160Zm0,32v16a8,8,0,0,1-16,0V192a8,8,0,0,1,16,0Z"/></svg></span>15. رابط واتساب جاهز</h3>
+<p class="note">أنشئ رابطاً مباشراً لفتح محادثة واتساب مع رسالة جاهزة.</p>
+
+<label for="wg-phone">رقم الهاتف مع رمز الدولة</label>
+<input id="wg-phone" type="tel" inputmode="numeric" placeholder="963944123456" dir="ltr">
+<p class="msg">اكتب الرقم دون علامة + أو الأصفار الأولى المحلية.</p>
+<label for="wg-message">الرسالة الجاهزة</label>
+<textarea id="wg-message" rows="3" placeholder="مرحباً، أريد الاستفسار عن خدماتكم..."></textarea>
+<button class="btn" id="wg-go">إنشاء الرابط</button>
+<div class="out" id="wg-out" aria-live="polite" style="direction:ltr;text-align:left;overflow-wrap:anywhere"></div>
+<button class="btn sm" id="wg-copy" hidden>نسخ الرابط</button>
+<a id="wg-open" class="btn sm" target="_blank" rel="noopener noreferrer" hidden>فتح واتساب</a>
+</div><br>
+
+<div class="card tool" id="t16"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104,104,0,0,0,128,24Zm0,144a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"/><path d="M128,16A112,112,0,1,0,240,128,112,112,0,0,0,128,16Zm0,208a96,96,0,1,1,96-96A96,96,0,0,1,128,224Zm56-96a56,56,0,1,1-56-56A56,56,0,0,1,184,128Zm-56,0a8,8,0,0,0,0,16,24,24,0,0,1,24,24,8,8,0,0,0,16,0,40,40,0,0,0-40-40Z"/></svg></span>16. محرر ملفات الترجمة SRT</h3>
+<p class="note">قدّم أو أخّر توقيت الترجمة دفعة واحدة. الملف يُعالج في متصفحك فقط.</p>
+
+<label for="srt-file">اختر ملف الترجمة</label>
+<input id="srt-file" type="file" accept=".srt,.txt">
+<label for="srt-shift">تغيير التوقيت بالثواني</label>
+<input id="srt-shift" type="number" step="0.1" value="0" placeholder="2 أو -1.5" dir="ltr" style="width:120px">
+<button class="btn" id="srt-go">تعديل التوقيت</button>
+<div class="out" id="srt-out" aria-live="polite"></div>
+<label for="srt-preview">معاينة الترجمة</label>
+<textarea id="srt-preview" rows="8" dir="auto" placeholder="سيظهر محتوى الترجمة هنا"></textarea>
+<button class="btn sm" id="srt-download" hidden>تحميل ملف SRT</button>
+</div><br>
+
+<div class="card tool" id="t17"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M160,64a32,32,0,1,0,32,32A32,32,0,0,0,160,64Z" opacity="0.2"/><path d="M160,40a56,56,0,0,0-55.43,64H48a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16H80a16,16,0,0,0,16-16V152h8.57A56,56,0,1,0,160,40Zm0,96a40,40,0,1,1,40-40A40,40,0,0,1,160,136ZM80,168H48V120h56.57A55.87,55.87,0,0,0,104,136c0,11.44,2.42,22.3,6.77,32H96v16H80ZM140,72a20,20,0,1,1,20,20A20,20,0,0,1,140,72Z" transform="rotate(0 128 128)"/></svg></span>17. استخراج الألوان من الصور</h3>
+<p class="note">استخرج اللون السائد من أي صورة واحصل على كود HEX.</p>
+
+<label for="ce-file">اختر صورة</label>
+<input id="ce-file" type="file" accept="image/*">
+<div class="out" id="ce-swatch" aria-label="اللون المستخرج" style="min-height:64px;border-radius:12px;border:1px solid #ffffff14"></div>
+<div class="out" id="ce-out" aria-live="polite" style="direction:ltr;text-align:left"></div>
+<button class="btn sm" id="ce-copy" hidden>نسخ كود اللون</button>
+</div><br>
+
+<div class="card tool" id="t18"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M56,64h144v128H56Z" opacity="0.2"/><path d="M208,48H48a16,16,0,0,0-16,16V192a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V64A16,16,0,0,0,208,48ZM56,64H200V192H56ZM80,88h96a8,8,0,0,1,0,16H80a8,8,0,0,1,0-16Zm0,32h96a8,8,0,0,1,0,16H80a8,8,0,0,1,0-16Zm0,32h56a8,8,0,0,1,0,16H80a8,8,0,0,1,0-16Z"/></svg></span>18. منشئ السيرة الذاتية</h3>
+<p class="note">أنشئ سيرة ذاتية عربية واطبعها أو احفظها بصيغة PDF. بياناتك لا تغادر جهازك.</p>
+
+<div class="r"><input id="cv-name" placeholder="الاسم الكامل" style="flex:1;min-width:180px">
+<input id="cv-job" placeholder="المسمى الوظيفي" style="flex:1;min-width:180px"></div>
+<div class="r" style="margin-top:8px"><input id="cv-phone" placeholder="رقم الهاتف" style="flex:1;min-width:140px">
+<input id="cv-email" type="email" placeholder="البريد الإلكتروني" style="flex:1;min-width:180px">
+<input id="cv-address" placeholder="مكان الإقامة" style="flex:1;min-width:140px"></div>
+<textarea id="cv-summary" rows="2" placeholder="نبذة شخصية" style="margin-top:8px"></textarea>
+<textarea id="cv-education" rows="2" placeholder="التعليم" style="margin-top:8px"></textarea>
+<textarea id="cv-experience" rows="3" placeholder="الخبرات العملية" style="margin-top:8px"></textarea>
+<textarea id="cv-skills" rows="2" placeholder="المهارات" style="margin-top:8px"></textarea>
+<div style="margin-top:8px"><button class="btn" id="cv-preview-btn">إنشاء المعاينة</button>
+<button class="btn sm" id="cv-print" hidden>طباعة / حفظ PDF</button></div>
+<div class="out" id="cv-preview" aria-live="polite" style="margin-top:10px"></div>
+</div><br>
+
+<div class="card tool" id="t19"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M216,80v96a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80Z" opacity="0.2"/><path d="M224,48H32a16,16,0,0,0-16,16V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48ZM40,64H216V96H40ZM40,176V112H216v64ZM88,144h80a8,8,0,0,1,0,16H88a8,8,0,0,1,0-16Z"/></svg></span>19. مسجّل الصوت</h3>
+<p class="note">سجّل صوتك مباشرة من المتصفح واحفظ التسجيل على جهازك. لا يُرفع شيء لأي خادم.</p>
+
+<button class="btn" id="vr-start">بدء التسجيل</button>
+<button class="btn sm" id="vr-stop" disabled>إيقاف التسجيل</button>
+<div class="out" id="vr-status" aria-live="polite">جاهز للتسجيل.</div>
+<audio id="vr-audio" controls hidden style="width:100%;margin-top:8px"></audio>
+<a class="btn sm" id="vr-download" download="recording.webm" hidden>تحميل التسجيل</a>
+</div><br>
+
+
+<div class="card tool" id="t20"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M56,48h144v160H56Z" opacity="0.2"/><path d="M200,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32ZM56,48H200V88H56ZM56,208V104H200V208ZM88,128h24a8,8,0,0,1,0,16H88a8,8,0,0,1,0-16Zm56,0h24a8,8,0,0,1,0,16H144a8,8,0,0,1,0-16Zm-56,32h24a8,8,0,0,1,0,16H88a8,8,0,0,1,0-16Zm56,0h24a8,8,0,0,1,0,16H144a8,8,0,0,1,0-16Z"/></svg></span>20. ميزانية 50/30/20</h3>
+<p class="note">قسّم دخلك الشهري: 50% احتياجات، 30% رغبات، 20% ادخار وسداد ديون. النسب قابلة للتعديل.</p>
+<div class="r"><label>الدخل الشهري: <input type="number" id="bin" min="0" inputmode="decimal" dir="ltr" style="width:150px"></label></div>
+<div class="r" style="font-size:.9rem"><label>احتياجات %: <input type="number" id="bn" min="0" max="100" value="50" dir="ltr" style="width:70px"></label>
+<label>رغبات %: <input type="number" id="bw" min="0" max="100" value="30" dir="ltr" style="width:70px"></label>
+<label>ادخار وسداد %: <input type="number" id="bs" min="0" max="100" value="20" dir="ltr" style="width:70px"></label></div>
+<button class="btn" style="margin-top:8px" onclick="budgetc()">وزّع الميزانية</button>
+<div class="out" id="bo"></div>
+<div id="bshare" style="display:none;margin-top:8px"><button class="btn sm ghost" type="button" onclick="bsharec()">مشاركة النتيجة كصورة</button></div></div><br>
+
+<div class="card tool" id="t21"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104,104,0,0,0,128,24Zm0,144a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"/><path d="M128,16A112,112,0,1,0,240,128,112,112,0,0,0,128,16Zm0,208a96,96,0,1,1,96-96A96,96,0,0,1,128,224Zm56-96a56,56,0,1,1-56-56A56,56,0,0,1,184,128Zm-56,0a8,8,0,0,0,0,16,24,24,0,0,1,24,24,8,8,0,0,0,16,0,40,40,0,0,0-40-40Z"/></svg></span>21. حلقة هدف الادخار</h3>
+<p class="note">حدّد هدفك وما ادخرته حتى الآن، وشاهد نسبة التقدم وكم شهراً بقي.</p>
+<div class="r"><label>المبلغ المستهدف: <input type="number" id="sg" min="0" inputmode="decimal" dir="ltr" style="width:130px"></label>
+<label>المدّخر حتى الآن: <input type="number" id="ss" min="0" inputmode="decimal" dir="ltr" value="0" style="width:110px"></label>
+<label>ادخار شهري: <input type="number" id="sm2" min="0" inputmode="decimal" dir="ltr" style="width:110px"></label></div>
+<button class="btn" style="margin-top:8px" onclick="savingc()">اعرض التقدم</button>
+<div class="out" id="so"></div>
+<div id="sring" style="display:none;text-align:center;margin-top:10px"><svg width="170" height="170" viewBox="0 0 170 170" role="img" aria-label="نسبة التقدم"><circle cx="85" cy="85" r="72" fill="none" stroke="#ffffff14" stroke-width="16"/><circle id="sringp" cx="85" cy="85" r="72" fill="none" stroke="#22c3ee" stroke-width="16" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4" transform="rotate(-90 85 85)" style="transition:stroke-dashoffset 1s"/><text id="sringt" x="85" y="92" text-anchor="middle" fill="#eaf2fb" font-size="26" font-weight="800">0%</text></svg></div></div><br>
+
+<div class="card tool" id="t22"><h3><span class="ic"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128ZM76.24,99.76a8,8,0,0,1,0-11.31l32-32a8,8,0,0,1,11.32,0l32,32a8,8,0,0,1-11.32,11.31L136,95.51V136a8,8,0,0,1-16,0V95.51L98.24,117a8,8,0,0,1-22,0Z" opacity="0"/></svg><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,61.66a8,8,0,0,1,0,11.32L85.66,193l37.76,37.76a8,8,0,0,1-11.32,11.32l-32-32a8,8,0,0,1,0-11.32L200,78.34l-37.76-37.76a8,8,0,0,1,11.32-11.32ZM64,108a28,28,0,1,0-28-28A28,28,0,0,0,64,108Zm0-40a12,12,0,1,1-12,12A12,12,0,0,1,64,68Zm128,72a28,28,0,1,0,28,28A28,28,0,0,0,192,140Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,192,180Z"/></svg></span>22. السعر بساعات العمل</h3>
+<p class="note">احسب كم ساعة عمل يكلّفك أي شيء تريد شراءه.</p>
+<div class="r"><label>الراتب الشهري: <input type="number" id="hs" min="0" inputmode="decimal" dir="ltr" style="width:130px"></label>
+<label>أيام العمل أسبوعياً: <input type="number" id="hd" min="1" max="7" value="5" dir="ltr" style="width:60px"></label>
+<label>ساعات العمل يومياً: <input type="number" id="hh" min="1" max="16" value="8" dir="ltr" style="width:60px"></label></div>
+<div class="r"><label>سعر الشيء: <input type="number" id="hp2" min="0" inputmode="decimal" dir="ltr" style="width:130px"></label></div>
+<button class="btn" style="margin-top:8px" onclick="hoursc()">احسب</button>
+<div class="out" id="ho"></div></div><br>
+<div class="card rv"><div class="rate" data-tool="tools"></div></div><script>
+function copyEl(id,b){var el=document.getElementById(id);var v=el.value!==undefined?el.value:el.textContent;if(!v)return;navigator.clipboard.writeText(v).then(function(){var t=b.textContent;b.textContent='نُسخ';setTimeout(function(){b.textContent=t},1500)})}
+
+var wc=document.getElementById('wc'),wco=document.getElementById('wco');
+if(wc){wc.addEventListener('input',function(){
+  var t=wc.value;
+  var words=(t.trim().match(/\S+/g)||[]).length;
+  var chars=t.length,nospace=t.replace(/\s/g,'').length;
+  var sents=(t.match(/[.!؟?\u061F]+|[^.!؟?\u061F]+$/g)||[]).filter(function(x){return x.trim()}).length;
+  if(!t.trim())sents=0;
+  var mins=Math.ceil(words/180);
+  wco.textContent=window.tr?tr('الكلمات: ')+words+' · '+tr('الحروف: ')+chars+' · '+tr('بدون فراغات: ')+nospace+' · '+tr('الجمل: ')+sents+' · '+tr('وقت القراءة: ')+mins+tr(' د'):('الكلمات: '+words);
+});wc.dispatchEvent(new Event('input'))}
+
+function tclean(op){
+  var el=document.getElementById('tc'),out=document.getElementById('tco');
+  var t=el.value;
+  function tash(x){return x.replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g,'')}
+  function alef(x){return x.replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')}
+  function ya(x){return x.replace(/\u0649/g,'\u064A').replace(/\u0626/g,'\u064A')}
+  function tat(x){return x.replace(/\u0640/g,'')}
+  function sp(x){return x.replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim()}
+  if(op==='tashkeel'||op==='all')t=tash(t);
+  if(op==='alef'||op==='all')t=alef(t);
+  if(op==='ya'||op==='all')t=ya(t);
+  if(op==='tatweel'||op==='all')t=tat(t);
+  if(op==='spaces'||op==='all')t=sp(t);
+  out.value=t;
+}
+
+function genpw(){
+  var n=+document.getElementById('pl').value||16;
+  var sets=['abcdefghijklmnopqrstuvwxyz'];
+  if(document.getElementById('pu').checked)sets.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+  if(document.getElementById('pn').checked)sets.push('0123456789');
+  if(document.getElementById('ps').checked)sets.push('!@#$%^&*-_=+?');
+  var all=sets.join(''),out='',rnd=new Uint32Array(n*2);crypto.getRandomValues(rnd);
+  for(var i=0;i<n-1;i++)out+=all[rnd[i]%all.length];
+  out+=sets[rnd[n]%sets.length][rnd[n+1]%sets[rnd[n]%sets.length].length];
+  document.getElementById('pw').value=out;
+}
+
+/* animated number roll (respects reduced motion) */
+function roll(el,val,dec){
+  var f=function(v){return Number(v).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})};
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=f(val);el.dataset.v=val;return}
+  var start=parseFloat(el.dataset.v||'0'),t0=null,dur=700;
+  function fr(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur);var v=start+(val-start)*(1-Math.pow(1-k,3));el.textContent=f(v);if(k<1)requestAnimationFrame(fr);else{el.textContent=f(val);el.dataset.v=val}}
+  requestAnimationFrame(fr);
+}
+
+/* shareable result card (canvas PNG, share sheet or download) */
+function shareCard(title,big,lines,fname){
+  var c=document.createElement('canvas');c.width=1080;c.height=1080;var x=c.getContext('2d');
+  var g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,'#0a1428');g.addColorStop(1,'#12244a');
+  x.fillStyle=g;x.fillRect(0,0,1080,1080);
+  x.strokeStyle='#22c3ee';x.lineWidth=6;x.strokeRect(30,30,1020,1020);
+  x.direction='rtl';x.textAlign='center';x.fillStyle='#7fe3ff';
+  x.font='700 56px Cairo, Tahoma, Arial';x.fillText(title,540,220);
+  x.fillStyle='#eaf2fb';x.font='800 96px Cairo, Tahoma, Arial';x.fillText(big,540,500);
+  x.font='400 44px Cairo, Tahoma, Arial';x.fillStyle='#9db1cf';
+  lines.forEach(function(ln,i){x.fillText(ln,540,640+i*70)});
+  x.fillStyle='#22c3ee';x.font='700 40px Cairo, Tahoma, Arial';x.fillText('raqmiyat.pages.dev',540,960);
+  var img=new Image();
+  function finish(){
+    if(img.naturalWidth){x.drawImage(img,486,80,108,108)}
+    c.toBlob(function(b){
+      var f=new File([b],fname,{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}
+      else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname;a.click()}
+    },'image/png');
+  }
+  img.onload=finish;img.onerror=finish;img.src='logo.png';
+}
+
+/* 7 installment calculator + extra-payment slider */
+var LOAN=null;
+function loanc(){
+  var m=+document.getElementById('lm').value||0,n=+document.getElementById('ln').value||0,ia=(+document.getElementById('li').value||0)/100/12;
+  var o=document.getElementById('lo');
+  if(!m||!n){o.textContent=L('أدخل المبلغ وعدد الأشهر');document.getElementById('lextra').style.display='none';document.getElementById('lshare').style.display='none';return}
+  var p=ia?m*ia/(1-Math.pow(1+ia,-n)):m/n;
+  LOAN={m:m,n:n,i:ia,p:p,e:0,mo:0,savedI:0};
+  document.getElementById('lextra').style.display='block';
+  var sl=document.getElementById('le');sl.max=Math.max(1,Math.round(p));sl.value=0;
+  document.getElementById('lev').textContent='0';
+  var tot=p*n;
+  document.getElementById('lo').innerHTML=L('القسط الشهري:')+' <b id="lop">0</b> · '+L('المجموع الكلي:')+' <b>'+tot.toFixed(2)+'</b>'+(ia?' · '+L('مجموع الفائدة:')+' <b>'+(tot-m).toFixed(2)+'</b>':'')+'<div id="lox"></div>';
+  roll(document.getElementById('lop'),p,2);
+  document.getElementById('lshare').style.display='block';
+}
+function loanx(){renderloan(+document.getElementById('le').value||0)}
+function renderloan(e){
+  document.getElementById('lev').textContent=e;
+  var x=document.getElementById('lox');if(!x)return;
+  var tot=LOAN.p*LOAN.n;
+  if(e>0){
+    var b=LOAN.m,mo=0,paid=0,pay=LOAN.p+e;
+    while(b>0.005&&mo<1200){mo++;var intr=b*LOAN.i;var pp=Math.min(pay,b+intr);paid+=pp;b=b+intr-pp}
+    x.innerHTML=L('مع الدفعة الإضافية:')+' '+L('ينتهي القرض خلال')+' <b>'+mo+'</b> '+L('شهر')+' ('+L('بدل')+' '+LOAN.n+') · '+L('توفير')+' <b>'+(LOAN.n-mo)+'</b> '+L('شهر')+(LOAN.i?' · '+L('الفائدة الجديدة:')+' <b>'+(paid-LOAN.m).toFixed(2)+'</b> ('+L('توفير')+' '+(tot-LOAN.m-(paid-LOAN.m)).toFixed(2)+')':'');
+    LOAN.e=e;LOAN.mo=mo;LOAN.savedI=LOAN.i?(tot-LOAN.m-(paid-LOAN.m)):0;
+  }else{x.innerHTML='';LOAN.e=0}
+}
+function lsharec(){
+  if(!LOAN)return;
+  var lines=[L('المبلغ:')+' '+LOAN.m+' · '+LOAN.n+' '+L('شهر')];
+  if(LOAN.e)lines.push(L('مع دفعة إضافية')+' '+LOAN.e+': '+LOAN.mo+' '+L('شهر'));
+  shareCard(L('حاسبة الأقساط'),LOAN.p.toFixed(2),lines,'qist.png');
+}
+
+/* 8 zakat wizard */
+var ZK={m:0,cur:'USD',hawl:false,nisab:0,gram:0,z:null};
+function zshow(id,v){document.getElementById(id).style.display=v?'block':'none'}
+function zlab(){return ZK.cur==='SYP'?L('ل.س'):L('دولار')}
+function zinvalidate(){
+  document.getElementById('zo').textContent='';
+  zshow('zshare',false);
+  ZK.z=null;
+}
+function zcurx(){
+  ZK.cur=document.getElementById('zcur').value;
+  document.getElementById('zcurlab').textContent=zlab();
+  /* currency changed: any stored nisab no longer matches the amount's currency */
+  ZK.nisab=0;ZK.gram=0;
+  document.getElementById('zgold').textContent='';
+  zshow('zs3go',false);
+  zinvalidate();
+  var usd=ZK.cur==='USD';
+  zshow('zfetchrow',usd);
+  zshow('znote',!usd);
+}
+function zstep(n){
+  var m=+document.getElementById('zm').value||0;
+  var o=document.getElementById('zo');
+  if(!(m>0)){o.textContent=L('أدخل المبلغ أولاً');return}
+  if(m!==ZK.m)zinvalidate();
+  ZK.m=m;ZK.cur=document.getElementById('zcur').value;o.textContent='';zshow('zs2',true);
+}
+function zhawl(v){
+  zinvalidate();
+  ZK.hawl=v;var o=document.getElementById('zo');
+  if(!v){o.innerHTML=L('لم يحل عليه الحول: لا زكاة الآن')+'<br><span style="font-size:.85rem;color:var(--mut)">'+L('الزكاة 2.5% من المال الذي حال عليه الحول وبلغ النصاب')+'</span>';zshow('zs3',false);zshow('zshare',true);return}
+  zshow('zs3',true);
+}
+function zgold(){
+  if(ZK.cur!=='USD')return;
+  var b=document.getElementById('zfetch'),g=document.getElementById('zgold');
+  b.disabled=true;g.textContent=L('جاري جلب السعر...');
+  fetch('https://api.gold-api.com/price/XAU').then(function(r){return r.json()}).then(function(d){
+    b.disabled=false;
+    var gram=d.price/31.1034768;
+    ZK.nisab=85*gram;ZK.gram=gram;
+    g.textContent=L('سعر الغرام:')+' '+gram.toFixed(2)+' '+L('دولار')+' ('+L('المصدر:')+' gold-api.com) · '+L('النصاب:')+' '+ZK.nisab.toFixed(2)+' '+L('دولار');
+    zshow('zs3go',true);
+    zinvalidate();
+  }).catch(function(){b.disabled=false;g.textContent=L('تعذر جلب السعر، اكتب سعر الغرام يدوياً')});
+}
+function zmanual(){
+  var gr=+document.getElementById('zg').value||0,g=document.getElementById('zgold');
+  if(!(gr>0)){g.textContent=L('أدخل سعر الغرام');return}
+  ZK.nisab=85*gr;ZK.gram=gr;
+  g.textContent=L('النصاب:')+' '+ZK.nisab.toFixed(2)+' '+zlab();
+  zshow('zs3go',true);
+  zinvalidate();
+}
+function zakatc(){
+  var o=document.getElementById('zo');
+  if(!ZK.hawl){o.textContent=L('لم يحل عليه الحول: لا زكاة الآن');return}
+  if(!ZK.nisab){o.textContent=L('عيّن النصاب أولاً (الخطوة 3)');return}
+  var lab=zlab();
+  var assum='<br><span style="font-size:.85rem;color:var(--mut)">'+L('تقدير على أساس:')+' '+L('حال عليه الحول')+' · '+L('النصاب 85 غرام ذهب بسعر')+' '+ZK.gram.toFixed(2)+' '+lab+' '+L('للغرام')+'</span>';
+  if(ZK.m<ZK.nisab){
+    o.innerHTML=L('مبلغك')+' '+ZK.m.toFixed(2)+' '+lab+' '+L('أقل من النصاب')+' ('+ZK.nisab.toFixed(2)+' '+lab+'): '+L('لا زكاة الآن')+assum;
+    ZK.z=0;zshow('zshare',true);return;
+  }
+  var z=ZK.m*0.025;
+  o.innerHTML=L('الزكاة الواجبة (2.5%):')+' <b id="zov">0</b> '+lab+'<br><span style="font-size:.85rem;color:var(--mut)">'+L('المبلغ:')+' '+ZK.m.toFixed(2)+' '+lab+' · '+L('النصاب:')+' '+ZK.nisab.toFixed(2)+' '+lab+'</span>'+assum;
+  roll(document.getElementById('zov'),z,2);
+  ZK.z=z;zshow('zshare',true);
+}
+function zsharec(){
+  var lab=zlab();
+  var lines=[L('المبلغ:')+' '+ZK.m.toFixed(2)+' '+lab];
+  if(ZK.nisab)lines.push(L('النصاب:')+' '+ZK.nisab.toFixed(2)+' '+lab);
+  lines.push(L('تقدير استرشادي'));
+  var big=(ZK.hawl&&ZK.nisab&&ZK.m>=ZK.nisab&&ZK.z)?ZK.z.toFixed(2)+' '+lab:L('لا زكاة الآن');
+  shareCard(L('حاسبة الزكاة'),big,lines,'zakat.png');
+}
+function zreset(){
+  document.getElementById('zm').value='';document.getElementById('zo').textContent='';document.getElementById('zgold').textContent='';
+  zshow('zs2',false);zshow('zs3',false);zshow('zs3go',false);zshow('zshare',false);
+  ZK={m:0,cur:document.getElementById('zcur').value,hawl:false,nisab:0,gram:0,z:null};
+  zcurx();
+}
+
+/* 20 budget 50/30/20 */
+function budgetc(){
+  var inc=+document.getElementById('bin').value||0,o=document.getElementById('bo');
+  if(!(inc>0)){o.textContent=L('أدخل الدخل الشهري');return}
+  var pn=+document.getElementById('bn').value||0,pw=+document.getElementById('bw').value||0,ps=+document.getElementById('bs').value||0;
+  if(pn+pw+ps!==100){o.textContent=L('مجموع النسب يجب أن يساوي 100');return}
+  function row(name,amt,pct,cats,color){
+    return '<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:.93rem"><b>'+name+'</b><b dir="ltr">'+amt.toFixed(0)+'</b></div><div style="background:#ffffff14;border-radius:8px;height:10px;margin:4px 0"><div style="width:'+pct+'%;background:'+color+';height:10px;border-radius:8px"></div></div><div style="font-size:.82rem;color:var(--mut)">'+cats+'</div></div>';
+  }
+  o.innerHTML=row(L('الاحتياجات'),inc*pn/100,pn,L('سكن وطعام ومواصلات وفواتير وصحة'),'#22c3ee')
+    +row(L('الرغبات'),inc*pw/100,pw,L('ترفيه ومطاعم وتسوق واشتراكات'),'#7fe3ff')
+    +row(L('الادخار وسداد الديون'),inc*ps/100,ps,L('ادخار واستثمار وسداد ديون'),'#3ddc84');
+  document.getElementById('bshare').style.display='block';
+  window._BD={inc:inc,pn:pn,pw:pw,ps:ps};
+}
+function bsharec(){
+  var d=window._BD;if(!d)return;
+  shareCard(L('ميزانية 50/30/20'),d.inc.toFixed(0),[
+    L('الاحتياجات')+': '+(d.inc*d.pn/100).toFixed(0),
+    L('الرغبات')+': '+(d.inc*d.pw/100).toFixed(0),
+    L('الادخار وسداد الديون')+': '+(d.inc*d.ps/100).toFixed(0)],'budget.png');
+}
+
+/* 21 savings goal ring */
+function savingc(){
+  var g=+document.getElementById('sg').value||0,sv=+document.getElementById('ss').value||0,mo=+document.getElementById('sm2').value||0,o=document.getElementById('so');
+  if(!(g>0)){o.textContent=L('أدخل المبلغ المستهدف');return}
+  var pct=Math.min(100,sv/g*100);
+  document.getElementById('sring').style.display='block';
+  requestAnimationFrame(function(){document.getElementById('sringp').style.strokeDashoffset=(452.4*(1-pct/100)).toFixed(1)});
+  var rt=document.getElementById('sringt');rt.dataset.v=0;roll(rt,pct,0);
+  setTimeout(function(){rt.textContent=Math.round(pct)+'%'},750);
+  if(sv>=g){o.innerHTML='<b>'+L('وصلت لهدفك!')+'</b>';return}
+  if(mo>0){o.innerHTML=L('بقي لك')+' <b>'+Math.ceil((g-sv)/mo)+'</b> '+L('شهراً تقريباً')}
+  else{o.innerHTML=L('بقي لك')+' <b>'+(g-sv).toFixed(0)+'</b>'}
+}
+
+/* 22 price in work hours */
+function hoursc(){
+  var sal=+document.getElementById('hs').value||0,d=+document.getElementById('hd').value||0,h=+document.getElementById('hh').value||0,p=+document.getElementById('hp2').value||0,o=document.getElementById('ho');
+  if(!(sal>0&&d>0&&h>0&&p>0)){o.textContent=L('أدخل الراتب وأيام وساعات العمل والسعر');return}
+  var hourly=sal/(d*4.33*h);
+  var hrs=p/hourly,days=hrs/h;
+  o.innerHTML=L('ساعة عملك تساوي')+' <b>'+hourly.toFixed(2)+'</b> · '+L('هذا الشيء يكلّفك')+' <b id="hov">0</b> '+L('ساعة عمل')+' ('+days.toFixed(1)+' '+L('يوم عمل')+')';
+  roll(document.getElementById('hov'),hrs,1);
+}
+
+function pc1(){var p=+document.getElementById('pcp').value,v=+document.getElementById('pcv').value;var o=document.getElementById('pco1');if(!p||!v){o.textContent=window.tr?tr('أدخل النسبة والمبلغ'):'أدخل النسبة والمبلغ';return}o.innerHTML=(window.tr?tr('الناتج: '):'الناتج: ')+'<b>'+(p/100*v).toFixed(2)+'</b>';}
+function pc2(){var a=+document.getElementById('pca').value,b=+document.getElementById('pcb').value;var o=document.getElementById('pco2');if(!a||!b){o.textContent=window.tr?tr('أدخل المبلغين'):'أدخل المبلغين';return}o.innerHTML='<b>'+(a/b*100).toFixed(2)+'%</b>';}
+function pc3(){var f=+document.getElementById('pcf').value,t=+document.getElementById('pct').value;var o=document.getElementById('pco3');if(!f){o.textContent=window.tr?tr('أدخل القيمتين'):'أدخل القيمتين';return}var d=(t-f)/Math.abs(f)*100;var L=function(s){return window.tr?tr(s):s};o.innerHTML=(d>=0?L('زيادة: '):L('نقصان: '))+'<b>'+Math.abs(d).toFixed(2)+'%</b>';}
+function agec(){var v=document.getElementById('agb').value;var o=document.getElementById('ago');if(!v){o.textContent=window.tr?tr('اختر تاريخ الميلاد'):'اختر تاريخ الميلاد';return}var b=new Date(v),now=new Date();if(b>now){o.textContent=window.tr?tr('التاريخ في المستقبل'):'التاريخ في المستقبل';return}var y=now.getFullYear()-b.getFullYear(),m=now.getMonth()-b.getMonth(),d=now.getDate()-b.getDate();if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}var L=function(s){return window.tr?tr(s):s};o.innerHTML=L('عمرك: ')+'<b>'+y+'</b> '+L('سنة')+' <b>'+m+'</b> '+L('شهر')+' <b>'+d+'</b> '+L('يوم');}
+function ddc(){var v1=document.getElementById('dd1').value,v2=document.getElementById('dd2').value;var o=document.getElementById('ddo');if(!v1||!v2){o.textContent=window.tr?tr('اختر التاريخين'):'اختر التاريخين';return}var d=Math.round((new Date(v2)-new Date(v1))/86400000);var L=function(s){return window.tr?tr(s):s};o.innerHTML=L('الفرق: ')+'<b>'+Math.abs(d)+'</b> '+L('يوم')+(d<0?' '+L('(التاريخ الثاني أقدم)'):'');}
+function L(s){return window.tr?tr(s):s}
+/* 12 number to words */
+(function(){
+var ones=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة'];
+var teens=['عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
+var tens=['','','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
+var hundreds=['','مائة','مائتان','ثلاثمائة','أربعمائة','خمسمائة','ستمائة','سبعمائة','ثمانمائة','تسعمائة'];
+function under100(n){if(n<10)return ones[n];if(n<20)return teens[n-10];return ones[n%10]?ones[n%10]+' و'+tens[Math.floor(n/10)]:tens[Math.floor(n/10)];}
+function words(n){
+  if(!n)return 'صفر';
+  if(n>=1000000){var m=Math.floor(n/1000000),r=n%1000000;var name=m===1?'مليون':m===2?'مليونان':m<=10?under100(m)+' ملايين':under100(m)+' مليون';return name+(r?' و'+words(r):'');}
+  if(n>=1000){var k=Math.floor(n/1000),r2=n%1000;var nm=k===1?'ألف':k===2?'ألفان':k<=10?under100(k)+' آلاف':under100(k)+' ألف';return nm+(r2?' و'+words(r2):'');}
+  var h=Math.floor(n/100),r3=n%100;return [hundreds[h],under100(r3)].filter(Boolean).join(' و');
+}
+window.nwc=function(){
+  var raw=document.getElementById('nw-num').value;
+  var n=Number(raw);
+  var out=document.getElementById('nw-out'),cp=document.getElementById('nw-copy');
+  if(raw===''||!Number.isSafeInteger(n)||n<0||n>999999999){out.textContent=L('أدخل رقماً صحيحاً بين صفر و999,999,999.');cp.hidden=true;return}
+  out.textContent=words(n);
+  cp.hidden=false;
+};
+document.getElementById('nw-go').addEventListener('click',nwc);
+document.getElementById('nw-copy').addEventListener('click',function(){
+  navigator.clipboard.writeText(document.getElementById('nw-out').textContent).then(function(){document.getElementById('nw-copy').textContent=L('تم النسخ ✓')},function(){document.getElementById('nw-copy').textContent=L('تعذر النسخ')});
+});
+})();
+/* 13 hijri */
+(function(){
+var date=document.getElementById('hc-date'),out=document.getElementById('hc-out');
+var t=new Date();
+date.value=[t.getFullYear(),String(t.getMonth()+1).padStart(2,'0'),String(t.getDate()).padStart(2,'0')].join('-');
+document.getElementById('hc-go').addEventListener('click',function(){
+  if(!date.value){out.textContent=L('يرجى اختيار التاريخ أولاً.');return}
+  var p=date.value.split('-').map(Number);
+  var sel=new Date(p[0],p[1]-1,p[2],12);
+  if(sel.getFullYear()!==p[0]||sel.getMonth()!==p[1]-1||sel.getDate()!==p[2]){out.textContent=L('التاريخ غير صالح.');return}
+  try{
+    var en=window.tr&&document.documentElement.lang==='en';
+    var cal=(en?'en-u-ca-islamic-umalqura':'ar-SA-u-ca-islamic-umalqura');
+    try{new Intl.DateTimeFormat(cal)}catch(e2){cal=en?'en-u-ca-islamic':'ar-SA-u-ca-islamic'}
+    var hijri=new Intl.DateTimeFormat(cal,{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(sel);
+    var greg=new Intl.DateTimeFormat(en?'en-GB':'ar',{day:'numeric',month:'long',year:'numeric'}).format(sel);
+    out.textContent=L('التاريخ الميلادي: ')+greg+'\n'+L('التاريخ الهجري: ')+hijri+'\n\n'+L('ملاحظة: قد يختلف التاريخ الهجري يوماً حسب الرؤية المحلية.');
+  }catch(e){out.textContent=L('متصفحك لا يدعم التقويم الهجري.')}
+});
+})();
+/* 14 unit converter */
+(function(){
+var $=function(id){return document.getElementById(id)};
+var units={
+ length:{'متر':1,'كيلومتر':1000,'سنتيمتر':0.01,'مليمتر':0.001,'ميل':1609.344,'قدم':0.3048,'إنش':0.0254},
+ weight:{'كيلوغرام':1,'غرام':0.001,'طن':1000,'رطل':0.45359237,'أونصة':0.0283495},
+ temp:{'مئوية':1,'فهرنهايت':1,'كلفن':1}
+};
+function fill(){
+  var list=Object.keys(units[$('uc-type').value]);
+  ['uc-from','uc-to'].forEach(function(id){
+    $(id).innerHTML='';
+    list.forEach(function(name){var o=document.createElement('option');o.value=name;o.textContent=name;$(id).append(o)});
+  });
+  $('uc-to').selectedIndex=Math.min(1,list.length-1);
+}
+$('uc-type').addEventListener('change',fill);fill();
+$('uc-go').addEventListener('click',function(){
+  var n=Number($('uc-value').value),type=$('uc-type').value,from=$('uc-from').value,to=$('uc-to').value;
+  if($('uc-value').value===''||!Number.isFinite(n)){$('uc-out').textContent=L('أدخل قيمة صحيحة.');return}
+  var result;
+  if(type==='temp'){var cc=from==='مئوية'?n:from==='فهرنهايت'?(n-32)*5/9:n-273.15;result=to==='مئوية'?cc:to==='فهرنهايت'?cc*9/5+32:cc+273.15;}
+  else result=n*units[type][from]/units[type][to];
+  $('uc-out').textContent=n+' '+L(from)+' = '+(+result.toFixed(6))+' '+L(to);
+});
+})();
+/* 15 whatsapp */
+(function(){
+var $=function(id){return document.getElementById(id)};
+var generated='';
+$('wg-go').addEventListener('click',function(){
+  var phone=$('wg-phone').value.replace(/[\s()+.\-]/g,'');
+  var msg=$('wg-message').value.trim();
+  if(!/^\d{8,15}$/.test(phone)){$('wg-out').textContent=L('أدخل رقم هاتف صحيحاً مع رمز الدولة.');$('wg-copy').hidden=true;$('wg-open').hidden=true;return}
+  generated='https://wa.me/'+phone+(msg?'?text='+encodeURIComponent(msg):'');
+  $('wg-out').textContent=generated;
+  $('wg-copy').hidden=false;$('wg-open').hidden=false;$('wg-open').href=generated;
+});
+$('wg-copy').addEventListener('click',function(){
+  navigator.clipboard.writeText(generated).then(function(){$('wg-copy').textContent=L('تم نسخ الرابط ✓')},function(){$('wg-out').textContent=L('تعذر النسخ تلقائياً. يمكنك تحديد الرابط ونسخه يدوياً.')});
+});
+})();
+/* 16 srt */
+(function(){
+var $=function(id){return document.getElementById(id)};
+function shiftTime(time,delta){
+  var m=time.match(/^(\d{2}):(\d{2}):(\d{2}),(\d{3})$/);if(!m)return null;
+  var ms=((+m[1]*3600)+(+m[2]*60)+(+m[3]))*1000+(+m[4]);ms+=delta;
+  if(ms<0)return '00:00:00,000';
+  var h=Math.floor(ms/3600000),min=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000),mm=ms%1000;
+  return [h,min,s].map(function(v){return String(v).padStart(2,'0')}).join(':')+','+String(mm).padStart(3,'0');
+}
+$('srt-file').addEventListener('change',function(e){
+  var file=e.target.files[0];if(!file)return;
+  if(file.size>5*1024*1024){$('srt-out').textContent=L('الحد الأقصى لحجم الملف 5 ميغابايت.');return}
+  file.text().then(function(txt){
+    $('srt-preview').value=txt;
+    $('srt-out').textContent=L('تم تحميل الملف.');
+    $('srt-download').hidden=true;
+  });
+});
+$('srt-go').addEventListener('click',function(){
+  var content=$('srt-preview').value;
+  var seconds=Number($('srt-shift').value);
+  if(!content.trim()||!Number.isFinite(seconds)){$('srt-out').textContent=L('أدخل ملف الترجمة وقيمة توقيت صحيحة.');return}
+  var delta=Math.round(seconds*1000);
+  if(Math.abs(delta)>86400000){$('srt-out').textContent=L('قيمة التغيير كبيرة جداً.');return}
+  var count=0;
+  var result=content.replace(/(\d{2}:\d{2}:\d{2},\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2},\d{3})/g,function(match,start,end){
+    count++;return shiftTime(start,delta)+' --> '+shiftTime(end,delta);
+  });
+  if(!count){$('srt-out').textContent=L('لم يتم العثور على توقيت SRT صالح.');return}
+  $('srt-preview').value=result;
+  $('srt-out').textContent=L('تم تعديل ')+count+L(' توقيت بنجاح.');
+  $('srt-download').hidden=false;
+});
+$('srt-download').addEventListener('click',function(){
+  var blob=new Blob(['﻿'+$('srt-preview').value],{type:'text/plain;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download='subtitles.srt';a.click();
+  setTimeout(function(){URL.revokeObjectURL(url)},1000);
+});
+})();
+/* 17 color extractor */
+(function(){
+var $=function(id){return document.getElementById(id)};
+var hex='';
+$('ce-file').addEventListener('change',function(e){
+  var file=e.target.files[0];if(!file)return;
+  if(!file.type.startsWith('image/')){$('ce-out').textContent=L('اختر ملف صورة صالحاً.');return}
+  var url=URL.createObjectURL(file);
+  var img=new Image();
+  img.onload=function(){
+    URL.revokeObjectURL(url);
+    var canvas=document.createElement('canvas');var size=80;
+    canvas.width=size;canvas.height=size;
+    var ctx=canvas.getContext('2d',{willReadFrequently:true});
+    ctx.drawImage(img,0,0,size,size);
+    var data=ctx.getImageData(0,0,size,size).data;
+    var counts=new Map();
+    for(var i=0;i<data.length;i+=4){
+      if(data[i+3]<128)continue;
+      var r=Math.round(data[i]/32)*32,g=Math.round(data[i+1]/32)*32,b=Math.round(data[i+2]/32)*32;
+      var k=[Math.min(r,255),Math.min(g,255),Math.min(b,255)].join(',');
+      counts.set(k,(counts.get(k)||0)+1);
+    }
+    if(!counts.size){$('ce-out').textContent=L('لم يتم العثور على لون مناسب.');return}
+    var best=[...counts].sort(function(a,b){return b[1]-a[1]})[0][0];
+    var rgb=best.split(',').map(Number);
+    hex='#'+rgb.map(function(v){return v.toString(16).padStart(2,'0')}).join('').toUpperCase();
+    $('ce-swatch').style.backgroundColor=hex;
+    $('ce-out').textContent='HEX: '+hex+'\nRGB: '+rgb.join(', ');
+    $('ce-copy').hidden=false;
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);$('ce-out').textContent=L('تعذر قراءة الصورة.')};
+  img.src=url;
+});
+$('ce-copy').addEventListener('click',function(){
+  navigator.clipboard.writeText(hex).then(function(){$('ce-copy').textContent=L('تم النسخ ✓')},function(){$('ce-out').textContent=L('تعذر النسخ تلقائياً: ')+hex});
+});
+})();
+/* 18 cv */
+(function(){
+var $=function(id){return document.getElementById(id)};
+var titles={summary:'نبذة شخصية',education:'التعليم',experience:'الخبرات العملية',skills:'المهارات'};
+$('cv-preview-btn').addEventListener('click',function(){
+  if(!$('cv-name').value.trim()){$('cv-preview').textContent=L('يرجى إدخال الاسم الكامل.');return}
+  var box=document.createElement('div');
+  box.dir='rtl';
+  box.style.cssText='background:#fff;color:#172033;padding:24px;border-radius:12px;text-align:right';
+  function add(tag,text){var el=document.createElement(tag);el.textContent=text;box.append(el)}
+  add('h2',$('cv-name').value);
+  add('h3',$('cv-job').value);
+  add('p',[L('الهاتف: ')+$('cv-phone').value,L('البريد: ')+$('cv-email').value,L('الإقامة: ')+$('cv-address').value].join(' | '));
+  ['summary','education','experience','skills'].forEach(function(key){
+    if($('cv-'+key).value.trim()){add('h3',L(titles[key]));add('p',$('cv-'+key).value)}
+  });
+  $('cv-preview').replaceChildren(box);
+  $('cv-print').hidden=false;
+});
+$('cv-print').addEventListener('click',function(){
+  var box=$('cv-preview').firstElementChild;if(!box)return;
+  var w=window.open('','_blank');
+  if(!w){$('cv-preview').append(L('يرجى السماح بفتح نافذة الطباعة.'));return}
+  w.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+document.title+'</title><style>body{font-family:Cairo,Arial,sans-serif;padding:30px;line-height:1.9;color:#172033}h2{font-size:26px;border-bottom:2px solid #1d4ed8;padding-bottom:8px}h3{color:#1d4ed8}p{white-space:pre-wrap;overflow-wrap:anywhere}@page{margin:15mm}</style></head><body>');
+  w.document.write(box.outerHTML);
+  w.document.write('</body></html>');
+  w.document.close();
+  w.focus();w.print();
+});
+})();
+/* 19 voice recorder */
+(function(){
+var $=function(id){return document.getElementById(id)};
+var recorder=null,stream=null,chunks=[],url=null;
+$('vr-start').addEventListener('click',function(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){$('vr-status').textContent=L('متصفحك لا يدعم تسجيل الصوت.');return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+    stream=st;
+    var types=['audio/webm;codecs=opus','audio/webm','audio/mp4'];
+    var mime=types.find(function(t){return MediaRecorder.isTypeSupported(t)});
+    recorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+    chunks=[];
+    recorder.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
+    recorder.onstop=function(){
+      var blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+      if(url)URL.revokeObjectURL(url);
+      url=URL.createObjectURL(blob);
+      $('vr-audio').src=url;$('vr-audio').hidden=false;
+      var ext=blob.type.indexOf('mp4')>-1?'m4a':'webm';
+      $('vr-download').href=url;$('vr-download').download='recording.'+ext;$('vr-download').hidden=false;
+      $('vr-status').textContent=L('اكتمل التسجيل. الحجم: ')+(blob.size/1024).toFixed(1)+' KB';
+      stream.getTracks().forEach(function(t){t.stop()});stream=null;
+    };
+    recorder.start();
+    $('vr-start').disabled=true;$('vr-stop').disabled=false;
+    $('vr-status').textContent=L('جاري التسجيل...');
+  }).catch(function(){
+    $('vr-status').textContent=L('تعذر الوصول إلى الميكروفون. تحقق من الأذونات.');
+    if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}
+  });
+});
+$('vr-stop').addEventListener('click',function(){
+  if(recorder&&recorder.state!=='inactive'){recorder.stop();$('vr-start').disabled=false;$('vr-stop').disabled=true}
+});
+})();
+</script>
+</main>
+<footer><p><a href="manage.html">لوحة المشترك (إلغاء الاشتراك)</a></p><p>للتواصل: <a href="mailto:contact@example.com">contact@example.com</a></p><p>© 2026 رقميات</p></footer>
+<script src="qrcode.js"></script><script src="tools.js"></script></body></html>

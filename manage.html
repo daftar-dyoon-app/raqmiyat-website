@@ -1,0 +1,26 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="theme-color" content="#0a1428"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة المشترك | رقميات</title><script>document.documentElement.className+=' js'</script><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta property="og:image" content="https://raqmiyat.pages.dev/og.jpg"><meta property="og:site_name" content="رقميات"><link rel="stylesheet" href="style.css"><script src="i18n.js"></script><script src="ui.js" defer></script></head><body>
+<div class="topbar"><a class="brand" href="index.html"><img src="logo.png" alt="شعار رقميات"><span>رقميات</span></a><div class="topbtns"><button class="burger" id="burger" aria-label="القائمة">☰</button></div></div>
+<nav><a href="index.html" class="">الرئيسية</a><a href="pdf.html" class="">أدوات PDF</a><a href="tools.html" class="">أدوات مجانية</a><a href="services.html" class="">مونتاج وموشن غرافيك</a><a href="app.html" class="">تطبيقاتنا</a><a href="order.html" class="">اطلب خدمة</a></nav>
+<header class="hero"><div class="hero-bg"></div><div class="hero-dots"></div><h1>لوحة المشترك</h1><p class="sub">شاهد حالة اشتراكك وألغِه بنفسك في أي وقت.</p></header>
+<main>
+<div class="card tool"><h3>رابط الإلغاء الخاص بك</h3>
+<p>عند الاشتراك نعطيك رابطاً سرياً يحتوي رمزاً خاصاً بك. الرمز هو الذي يثبت أن الاشتراك لك، لذلك لا يستطيع أحد إلغاء اشتراك غيره.</p>
+<label>الرمز الخاص بك</label>
+<input type="text" id="tk" dir="ltr" autocomplete="off" placeholder="الصق الرمز هنا" style="width:100%;padding:8px;margin:6px 0">
+<button class="btn" id="bs" type="button">عرض حالة الاشتراك</button>
+<div class="out" id="st" aria-live="polite"></div>
+<button class="btn" id="bc" type="button" style="display:none;margin-top:10px;background:#fff;border:2px solid #22c3ee">إلغاء الاشتراك الآن</button>
+</div>
+<div class="note"><b>ضاع الرمز؟</b> لا نستطيع إرسال ايميلات تحقق من هنا. راسلنا من نفس الايميل المشترك على <a href="mailto:contact@example.com">contact@example.com</a> واكتب «إلغاء الاشتراك» ونحذفه يدوياً. لا يوجد في هذه الصفحة أي قائمة مشتركين.</div>
+</main>
+<footer><p>للتواصل: <a href="mailto:contact@example.com">contact@example.com</a></p><p>© 2026 رقميات</p></footer>
+<script>
+const $=id=>document.getElementById(id);
+let tok=(location.hash.match(/t=([A-Za-z0-9_-]+)/)||[])[1]||(function(){try{return localStorage.getItem('subtoken')||''}catch(_){return ''}})();
+if(location.hash)history.replaceState(null,'',location.pathname);
+$('tk').value=tok;
+function say(t,ok){$('st').innerHTML='';const d=document.createElement('div');d.className='msg';d.textContent=t;$('st').appendChild(d)}
+async function call(action){const t=$('tk').value.trim();if(!t){say('الصق الرمز أولاً');return null}try{const r=await fetch('/manage',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:t,action})});if(r.status==429){say('محاولات كثيرة، جرب لاحقاً');return null}if(!r.ok){say('الرمز غير صحيح أو الاشتراك ملغى');return null}return await r.json()}catch{say('تعذر الاتصال، جرب لاحقاً');return null}}
+$('bs').onclick=async()=>{$('bc').style.display='none';const d=await call('status');if(!d)return;say('الاشتراك فعّال: '+d.email);$('bc').style.display='inline-block'};
+$('bc').onclick=async()=>{const d=await call('cancel');if(!d)return;$('bc').style.display='none';try{localStorage.removeItem('subtoken')}catch(_){}$('tk').value='';say('تم إلغاء الاشتراك وحذف الايميل')};
+</script><script src="ads.js"></script></body></html>

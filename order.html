@@ -1,0 +1,50 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="theme-color" content="#0a1428"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="اطلب خدمة رقمية من رقميات: مونتاج، تصميم، أو تطبيق خاص بك. اكتب طلبك ونرد عليك على وسيلة التواصل التي تكتبها."><title>اطلب خدمة | رقميات</title><script>document.documentElement.className+=' js'</script><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta property="og:image" content="https://raqmiyat.pages.dev/og.jpg"><meta property="og:site_name" content="رقميات"><link rel="stylesheet" href="style.css"><script src="i18n.js"></script><script src="ui.js" defer></script></head><body>
+<div class="topbar"><a class="brand" href="index.html"><img src="logo.png" alt="شعار رقميات"><span>رقميات</span></a><div class="topbtns"><button class="burger" id="burger" aria-label="القائمة">☰</button></div></div>
+<nav><a href="index.html">الرئيسية</a><a href="pdf.html">أدوات PDF</a><a href="tools.html">أدوات مجانية</a><a href="services.html">مونتاج وموشن غرافيك</a><a href="app.html">تطبيقاتنا</a><a href="order.html" class="on" aria-current="page">اطلب خدمة</a></nav>
+<header class="hero"><div class="hero-bg"></div><div class="hero-dots"></div><h1>اطلب خدمة</h1><p class="sub">اكتب طلبك ويصلنا مباشرة. السعر والتفاصيل نتفق عليهما بالرد. الدفع عبر شام كاش أو حوالة بعد الاتفاق على الطلب، وتصلك بيانات الدفع على انفراد.</p></header>
+<main><div class="card rv tool"><form id="f">
+<label>الخدمة<select id="svc"><option>نص عربي متحرك</option><option>إعلان موشن غرافيك</option><option>مونتاج فيديو</option><option>مقاطع قصيرة (Shorts/Reels)</option><option>تعليق صوتي وترجمة نصية للفيديو</option><option>تفريغ نصوص وإدخال بيانات</option><option>تصاميم منشورات وستوريات</option><option>سيرة ذاتية ورسالة تقديم</option><option>عروض تقديمية وملفات Word وExcel</option><option>كتابة محتوى وتدقيق لغوي</option><option>بحث وجمع معلومات</option><option>ملخصات وتفريغ فيديو وصوت</option><option>جداول حسابات ومخزون للمحلات</option><option>موقع بسيط من صفحة</option><option>تطبيقات وأدوات ويب صغيرة حسب الطلب</option><option>أخرى</option></select></label>
+<label>اسمك<input type="text" id="nm" maxlength="80"></label>
+<label>طريقة التواصل معك (ايميل أو رقم)<input type="text" id="ct" maxlength="120" required></label>
+<label>تفاصيل الطلب<textarea id="dt" maxlength="4000" required></textarea></label>
+<input type="text" id="hp2" tabindex="-1" autocomplete="off" style="position:absolute;opacity:0;width:0;height:0;pointer-events:none">
+<div class="trust"><div>✓ لا نطلب أي دفعة قبل الاتفاق على السعر والتفاصيل</div><div>✓ نراجع طلبك ونرد عليك على وسيلة التواصل التي تكتبها</div><div>✓ السعر والمدة يتفق عليهما قبل بدء التنفيذ</div><div>✓ يصلك رقم طلب تتابع به حالته</div></div>
+<button class="btn" type="submit">أرسل الطلب</button></form>
+<div class="msg" id="st" aria-live="polite"></div></div>
+<div class="card rv tool"><h3>تتبع طلبك</h3>
+<div class="r"><label>رقم الطلب <input type="number" id="tid" min="1" inputmode="numeric" dir="ltr" style="width:100px"></label>
+<label>طريقة التواصل نفسها <input type="text" id="tct" maxlength="120"></label>
+<button class="btn sm" type="button" id="tgo">اعرض الحالة</button></div>
+<div class="msg" id="tst" aria-live="polite"></div></div>
+<div class="note">يُحفظ طلبك بأمان حتى نرد عليك على وسيلة التواصل التي كتبتها. نرد على الطلبات الجديدة على وسيلة التواصل التي تكتبها. تفضل بريداً؟ <a id="ml" href="#">أرسله من برنامج الايميل عندك</a>.</div></main>
+<footer><p><a href="manage.html">لوحة المشترك (إلغاء الاشتراك)</a></p><p>للتواصل: <a href="mailto:contact@example.com">contact@example.com</a></p><p>© 2026 رقميات</p></footer>
+<script>
+const $=i=>document.getElementById(i);
+const DK='raq_order_draft';
+try{const d=JSON.parse(localStorage.getItem(DK)||'null');if(d){if(d.svc)$('svc').value=d.svc;if(d.nm)$('nm').value=d.nm;if(d.ct)$('ct').value=d.ct;if(d.dt)$('dt').value=d.dt}}catch(e){}
+const q=new URLSearchParams(location.search).get('s');if(q!==null){const s=$('svc');if(s.options[+q])s.selectedIndex=+q}
+$('f').addEventListener('input',()=>{try{localStorage.setItem(DK,JSON.stringify({svc:$('svc').value,nm:$('nm').value,ct:$('ct').value,dt:$('dt').value}))}catch(e){}});
+$('tgo').onclick=async()=>{const m=$('tst');m.className='msg';
+const id=+$('tid').value|0,ct=$('tct').value.trim();
+if(!id||!ct){m.textContent='اكتب رقم الطلب وطريقة التواصل';m.classList.add('err');return}
+m.textContent='...';
+try{const r=await fetch('/api/order-status?id='+id+'&contact='+encodeURIComponent(ct));
+if(r.status==429){m.textContent='محاولات كثيرة، جرب لاحقاً';m.classList.add('err');return}
+const d=await r.json().catch(()=>({}));
+if(r.ok&&d.ok){const names={new:'جديد، لم يُراجع بعد',working:'قيد التنفيذ',done:'منجز'};m.textContent=tr('حالة الطلب')+' '+id+': '+tr(names[d.status]||d.status);m.classList.add('ok')}
+else{m.textContent='لم نجد طلباً بهذا الرقم وبيانات التواصل هذه';m.classList.add('err')}
+}catch(e){m.textContent='تعذر الاتصال، جرب لاحقاً';m.classList.add('err')}};
+function mailbody(){return tr('الخدمة: ')+$('svc').value+tr('\nالاسم: ')+$('nm').value+tr('\nالتواصل: ')+$('ct').value+'\n\n'+$('dt').value}
+$('ml').href='mailto:contact@example.com';
+$('ml').onclick=e=>{e.preventDefault();location.href='mailto:contact@example.com?subject='+encodeURIComponent(tr('طلب خدمة: ')+$('svc').value)+'&body='+encodeURIComponent(mailbody())};
+$('f').onsubmit=async e=>{e.preventDefault();const m=$('st');m.className='msg';
+if(!$('dt').value.trim()){m.textContent='اكتب تفاصيل الطلب';m.classList.add('err');return}
+if(!$('ct').value.trim()){m.textContent='اكتب طريقة التواصل معك';m.classList.add('err');return}
+m.textContent='...';
+try{const r=await fetch('/api/order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({service:$('svc').value,name:$('nm').value,contact:$('ct').value,details:$('dt').value,website:$('hp2').value})});
+if(r.status==429){m.textContent='محاولات كثيرة، جرب لاحقاً';m.classList.add('err');return}
+const d=await r.json().catch(()=>({}));
+if(r.ok&&d.ok){m.textContent='وصل طلبنا، شكراً لك. '+(d.id?('رقم طلبك: '+d.id+' — احفظه مع طريقة تواصلك لتتبع الحالة. '):'')+'نرد عليك على وسيلة التواصل التي كتبتها.';m.classList.add('ok');$('f').reset();localStorage.removeItem(DK)}
+else{m.textContent='تعذر إرسال الطلب، جرب لاحقاً أو أرسله من برنامج الايميل';m.classList.add('err')}
+}catch{m.textContent='تعذر الاتصال، جرب لاحقاً';m.classList.add('err')}}
+</script></body></html>

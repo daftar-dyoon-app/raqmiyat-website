@@ -1,0 +1,18 @@
+# Copy to wrangler.toml and paste the ids Wrangler prints for your own namespaces.
+# wrangler.toml is not committed (see .gitignore) because it holds account-specific ids.
+name = "raqmiyat"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "."
+
+[[kv_namespaces]]
+binding = "SUBS"
+id = "<your-kv-namespace-id>"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "raqmiyat"
+database_id = "<your-d1-database-id>"
+
+# ADMIN_PIN is a secret, not a variable:
+#   wrangler pages secret put ADMIN_PIN
+#   or, for local dev only, put ADMIN_PIN="123456" in .dev.vars

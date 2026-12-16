@@ -1,0 +1,127 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="theme-color" content="#0a1428"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>لوحة التحكم | رقميات</title><script>document.documentElement.className+=' js'</script><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="style.css"><script src="i18n.js"></script><script src="ui.js" defer></script></head><body>
+<div class="topbar"><a class="brand" href="index.html"><img src="logo.png" alt="شعار رقميات"><span>رقميات</span></a><div class="topbtns"><button class="langbtn hidden" id="out" type="button">خروج</button></div></div>
+<main style="max-width:920px">
+<h1 style="font-size:1.5rem;margin:10px 0 2px">لوحة تحكم رقميات</h1>
+<p class="h2sub">صفحة خاصة بإدارة الموقع، محمية برمز.</p>
+
+<div class="card" id="loginBox">
+<label style="font-weight:700">الرمز السري</label>
+<input type="password" id="pin" dir="ltr" inputmode="numeric" autocomplete="off" style="display:block;width:100%;margin:8px 0 12px;padding:10px 12px;background:#0a1428;border:1px solid #ffffff22;border-radius:11px;color:var(--ink);font:inherit">
+<button class="btn" id="go" type="button">دخول</button>
+<div class="msg" id="lm"></div>
+</div>
+
+<div id="panel" class="hidden">
+<div class="kpi">
+<div class="card"><div class="stat"><b id="kOrders">0</b><span>طلبات جديدة</span></div></div>
+<div class="card"><div class="stat"><b id="kSubs">0</b><span>مشترك بالنشرة</span></div></div>
+<div class="card"><div class="stat"><b id="kViews">0</b><span>زيارة آخر 30 يوم</span></div></div>
+<div class="card"><div class="stat"><b id="kRate">—</b><span>متوسط التقييمات</span></div></div>
+</div>
+
+<div class="card" style="margin-bottom:18px">
+<h3 style="margin-top:0">الطلبات الواردة</h3>
+<div class="r" style="margin-bottom:10px"><select id="ofl" style="padding:6px"><option value="all">كل الحالات</option><option value="new">جديد</option><option value="working">قيد التنفيذ</option><option value="done">منجز</option></select></div>
+<div id="orders"><p class="msg">لا طلبات بعد.</p></div>
+</div>
+
+<div class="card" style="margin-bottom:18px">
+<h3 style="margin-top:0">المساحة الإعلانية</h3>
+<p class="msg">عدّل الإعلان من هنا ويظهر مباشرة على الموقع. اترك العنوان فارغاً لتظهر «مساحة إعلانية» الافتراضية.</p>
+<label>عنوان الإعلان<input type="text" id="adT" maxlength="120" style="display:block;width:100%;margin:6px 0 10px;padding:9px;background:#0a1428;border:1px solid #ffffff22;border-radius:10px;color:var(--ink);font:inherit"></label>
+<label>نص الإعلان<input type="text" id="adX" maxlength="200" style="display:block;width:100%;margin:6px 0 10px;padding:9px;background:#0a1428;border:1px solid #ffffff22;border-radius:10px;color:var(--ink);font:inherit"></label>
+<label>رابط (اختياري)<input type="text" id="adL" dir="ltr" maxlength="300" style="display:block;width:100%;margin:6px 0 10px;padding:9px;background:#0a1428;border:1px solid #ffffff22;border-radius:10px;color:var(--ink);font:inherit"></label>
+<button class="btn" id="adSave" type="button">حفظ الإعلان</button>
+<div class="msg" id="adM"></div>
+</div>
+
+<div class="card" style="margin-bottom:18px">
+<h3 style="margin-top:0">حذف مشترك (بطلبه)</h3>
+<p class="msg">إذا طلب مشترك الحذف عبر البريد، احذفه هنا. القائمة الكاملة لا تظهر هنا حفاظاً على الخصوصية.</p>
+<input type="email" id="delEm" dir="ltr" placeholder="you@example.com" style="display:block;width:100%;margin:6px 0 10px;padding:9px;background:#0a1428;border:1px solid #ffffff22;border-radius:10px;color:var(--ink);font:inherit">
+<button class="btn ghost" id="delGo" type="button">حذف المشترك</button>
+<div class="msg" id="delM"></div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">الزيارات (آخر 14 يوم)</h3>
+<div id="views"><p class="msg">لا بيانات بعد.</p></div>
+</div>
+</div>
+</main>
+<footer><p>© 2026 رقميات</p></footer>
+<script>
+const $=i=>document.getElementById(i);
+let tok=sessionStorage.getItem('adm')||'';
+function msg(id,t,ok){const m=$(id);m.textContent=t;m.className='msg'+(ok===true?' ok':ok===false?' err':'')}
+async function api(path,body){
+  const r=await fetch('/api/admin/'+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({token:tok},body||{}))});
+  if(r.status==401){sessionStorage.removeItem('adm');tok='';showLogin();throw new Error('auth')}
+  if(!r.ok)throw new Error('http'+r.status);
+  return r.json();
+}
+function showLogin(){$('panel').classList.add('hidden');$('loginBox').classList.remove('hidden');$('out').classList.add('hidden')}
+function showPanel(){$('loginBox').classList.add('hidden');$('panel').classList.remove('hidden');$('out').classList.remove('hidden')}
+$('go').onclick=async()=>{
+  msg('lm','...');
+  try{const r=await fetch('/api/admin/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pin:$('pin').value})});
+  if(r.status==429){msg('lm','محاولات كثيرة، جرب لاحقاً',false);return}
+  const d=await r.json().catch(()=>({}));
+  if(r.ok&&d.token){tok=d.token;sessionStorage.setItem('adm',tok);$('pin').value='';boot()}
+  else msg('lm','الرمز غير صحيح',false);
+  }catch{msg('lm','تعذر الاتصال، جرب لاحقاً',false)}
+};
+$('pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
+$('out').onclick=()=>{sessionStorage.removeItem('adm');tok='';showLogin()};
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+async function boot(){
+  showPanel();
+  try{
+    const o=await api('overview');
+    $('kOrders').textContent=o.new_orders;
+    $('kSubs').textContent=o.subscribers;
+    $('kViews').textContent=o.views_30d;
+    $('kRate').textContent=o.rated_tools>0?(o.avg_rating.toFixed(1)+'★'):'—';
+  }catch(e){if(e.message!=='auth')msg('lm','تعذر تحميل البيانات',false)}
+  loadOrders();loadViews();loadAd();
+}
+let ordersCache=[];
+const stNames={new:'جديد',working:'قيد التنفيذ',done:'منجز'};
+async function loadOrders(){
+  try{const d=await api('orders');
+  const box=$('orders');
+  ordersCache=d.orders||[];
+  if(!ordersCache.length){box.innerHTML='<p class="msg">لا طلبات بعد.</p>';return}
+  const fl=$('ofl')?$('ofl').value:'all';
+  const list=ordersCache.filter(o=>fl==='all'||o.status===fl);
+  if(!list.length){box.innerHTML='<p class="msg">لا طلبات بهذه الحالة.</p>';return}
+  box.innerHTML='<table class="tbl"><tr><th>الخدمة</th><th>التواصل</th><th>التاريخ</th><th>الحالة</th><th></th></tr>'+
+    list.map(o=>'<tr><td><b>'+esc(o.service)+'</b><br><small>'+esc(o.name)+'</small><br><small style="color:var(--mut)">'+esc(o.details).slice(0,180)+'</small></td>'+
+    '<td dir="ltr">'+esc(o.contact)+'<br><button class="act" data-copy="'+esc(o.contact)+'">نسخ</button></td><td><small>'+esc((o.created_at||'').slice(0,10))+'</small></td>'+
+    '<td><select class="act" data-st="'+o.id+'">'+['new','working','done'].map(v=>'<option value="'+v+'"'+(o.status===v?' selected':'')+'>'+stNames[v]+'</option>').join('')+'</select></td>'+
+    '<td><button class="act" data-del="'+o.id+'">حذف</button></td></tr>').join('')+'</table>';
+  box.querySelectorAll('[data-st]').forEach(sel=>sel.onchange=async()=>{await api('order-status',{id:+sel.dataset.st,status:sel.value});boot0();loadOrders()});
+  box.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='تم النسخ ✓'}catch(e){b.textContent='تعذر النسخ'}});
+  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(confirm('حذف الطلب نهائياً؟')){await api('order-delete',{id:+b.dataset.del});loadOrders();boot0()}});
+  }catch(e){}
+}
+if($('ofl'))$('ofl').onchange=()=>loadOrders();
+async function boot0(){try{const o=await api('overview');$('kOrders').textContent=o.new_orders}catch(e){}}
+async function loadViews(){
+  try{const d=await api('stats');
+  const box=$('views');
+  if(!d.days||!d.days.length){box.innerHTML='<p class="msg">لا بيانات بعد.</p>';return}
+  box.innerHTML='<table class="tbl"><tr><th>اليوم</th><th>الصفحة</th><th>زيارات</th></tr>'+
+    d.days.map(v=>'<tr><td>'+esc(v.day)+'</td><td dir="ltr">'+esc(v.page)+'</td><td>'+v.views+'</td></tr>').join('')+'</table>';
+  }catch(e){}
+}
+async function loadAd(){
+  try{const d=await api('ad-get');$('adT').value=d.title||'';$('adX').value=d.text||'';$('adL').value=d.link||''}catch(e){}
+}
+$('adSave').onclick=async()=>{msg('adM','...');try{await api('ad-set',{title:$('adT').value,text:$('adX').value,link:$('adL').value});msg('adM','تم حفظ الإعلان، يظهر الآن على الموقع.',true)}catch(e){msg('adM','تعذر الحفظ',false)}};
+$('delGo').onclick=async()=>{msg('delM','...');try{const d=await api('sub-delete',{email:$('delEm').value});msg('delM',d.deleted?'تم حذف المشترك.':'هذا الايميل غير مشترك أصلاً.',d.deleted);if(d.deleted){$('delEm').value='';boot()}}catch(e){msg('delM','تعذر الحذف',false)}};
+
+if(tok){boot()}else showLogin();
+</script></body></html>
